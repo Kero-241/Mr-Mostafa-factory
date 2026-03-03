@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chemical Kinetics — Grade 12</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,700;0,900;1,300&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0d1117;
+    --paper: #f5f0e8;
+    --cream: #ede8db;
+    --accent: #1a4f7a;
+    --gold: #c8963c;
+    --teal: #1e7a6e;
+    --red: #b34040;
+    --light-blue: #e8f0f8;
+    --border: #c8bfaa;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 1000;
+    background: var(--ink);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 40px;
+    height: 60px;
+    border-bottom: 2px solid var(--gold);
+  }
+
+  .nav-logo {
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--paper);
+    letter-spacing: 0.02em;
+  }
+  .nav-logo span { color: var(--gold); }
+
+  .nav-links { display: flex; gap: 8px; }
+  .nav-links button {
+    background: none; border: none; cursor: pointer;
+    color: #aaa;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 4px;
+    transition: all 0.2s;
+  }
+  .nav-links button:hover, .nav-links button.active {
+    color: var(--paper);
+    background: rgba(200,150,60,0.15);
+  }
+  .nav-links button.active { color: var(--gold); }
+
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+  .hamburger span { display: block; width: 24px; height: 2px; background: var(--paper); transition: 0.3s; }
+
+  /* ─── PAGES ─── */
+  .page { display: none; min-height: 100vh; padding-top: 60px; }
+  .page.active { display: block; }
+
+  /* ─── HOME ─── */
+  #home {
+    background: var(--ink);
+    position: relative; overflow: hidden;
+  }
+
+  .home-bg {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 20% 50%, rgba(26,79,122,0.4) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 20%, rgba(200,150,60,0.2) 0%, transparent 50%);
+  }
+
+  .home-grid {
+    position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(200,150,60,0.05) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(200,150,60,0.05) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  .home-content {
+    position: relative; z-index: 1;
+    min-height: 100vh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 80px 40px;
+    text-align: center;
+  }
+
+  .home-eyebrow {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.75rem; font-weight: 600;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid rgba(200,150,60,0.4);
+    padding: 6px 18px; border-radius: 20px;
+    margin-bottom: 32px;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .home-title {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(3.5rem, 10vw, 8rem);
+    font-weight: 900;
+    color: var(--paper);
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    animation: fadeUp 0.8s 0.1s ease both;
+  }
+  .home-title .highlight { color: var(--gold); font-style: italic; }
+
+  .home-subtitle {
+    font-size: 1.1rem; font-weight: 300; color: #888;
+    max-width: 520px; line-height: 1.7;
+    margin: 28px auto 48px;
+    animation: fadeUp 0.8s 0.2s ease both;
+  }
+
+  .home-cta {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--gold); color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600; font-size: 0.9rem;
+    letter-spacing: 0.05em; text-transform: uppercase;
+    padding: 16px 36px; border: none; border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.25s;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+  .home-cta:hover { background: #d4a347; transform: translateY(-2px); box-shadow: 0 10px 40px rgba(200,150,60,0.3); }
+  .home-cta svg { transition: transform 0.2s; }
+  .home-cta:hover svg { transform: translateX(4px); }
+
+  .home-cards {
+    display: flex; gap: 20px; margin-top: 80px; flex-wrap: wrap; justify-content: center;
+    animation: fadeUp 0.8s 0.4s ease both;
+  }
+
+  .home-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px; padding: 24px 28px;
+    text-align: left; min-width: 200px;
+    transition: all 0.3s;
+    cursor: pointer;
+  }
+  .home-card:hover { background: rgba(255,255,255,0.07); border-color: rgba(200,150,60,0.3); transform: translateY(-4px); }
+  .home-card-icon { font-size: 1.6rem; margin-bottom: 10px; }
+  .home-card-title { font-family: 'Fraunces', serif; font-size: 1rem; color: var(--paper); margin-bottom: 4px; }
+  .home-card-desc { font-size: 0.8rem; color: #666; line-height: 1.5; }
+
+  /* ─── SECTION CONTAINER ─── */
+  .section-header {
+    background: var(--ink); padding: 60px 60px 50px;
+    border-bottom: 1px solid #222;
+  }
+  .section-tag {
+    font-size: 0.7rem; font-weight: 600; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: 'Fraunces', serif; font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 700; color: var(--paper); line-height: 1.1;
+  }
+  .section-desc { color: #777; font-size: 1rem; margin-top: 12px; max-width: 600px; }
+
+  /* ─── EXPLANATION ─── */
+  #explanation { background: var(--paper); }
+
+  .exp-body { display: grid; grid-template-columns: 240px 1fr; max-width: 1100px; margin: 0 auto; }
+
+  .exp-sidebar {
+    padding: 40px 0;
+    border-right: 1px solid var(--border);
+    position: sticky; top: 60px; height: calc(100vh - 60px); overflow-y: auto;
+  }
+  .exp-sidebar-title {
+    font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: #999; padding: 0 30px; margin-bottom: 12px;
+  }
+  .exp-nav-item {
+    display: block; width: 100%;
+    background: none; border: none; cursor: pointer;
+    text-align: left; padding: 10px 30px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem; color: #777;
+    border-left: 2px solid transparent;
+    transition: all 0.2s;
+  }
+  .exp-nav-item:hover { color: var(--accent); background: var(--light-blue); }
+  .exp-nav-item.active { color: var(--accent); border-left-color: var(--accent); background: var(--light-blue); font-weight: 600; }
+
+  .exp-content { padding: 50px 60px; }
+
+  .exp-section { display: none; animation: fadeIn 0.4s ease; }
+  .exp-section.active { display: block; }
+
+  .exp-h1 {
+    font-family: 'Fraunces', serif; font-size: 2rem; font-weight: 700;
+    color: var(--accent); margin-bottom: 8px;
+  }
+  .exp-divider { height: 3px; width: 60px; background: var(--gold); margin-bottom: 28px; border-radius: 2px; }
+
+  .exp-lead { font-size: 1.05rem; color: #444; line-height: 1.8; margin-bottom: 24px; }
+  .exp-para { font-size: 0.95rem; color: #555; line-height: 1.85; margin-bottom: 20px; }
+
+  .formula-box {
+    background: var(--ink); border-left: 4px solid var(--gold);
+    border-radius: 0 8px 8px 0; padding: 20px 28px; margin: 24px 0;
+    font-family: 'Courier New', monospace; font-size: 1.05rem;
+    color: var(--paper); letter-spacing: 0.05em;
+  }
+  .formula-box .formula-label { font-family: 'DM Sans', sans-serif; font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
+
+  .exp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; margin: 24px 0; }
+  .exp-card {
+    background: white; border: 1px solid var(--border);
+    border-radius: 10px; padding: 20px;
+    transition: all 0.3s;
+  }
+  .exp-card:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0,0,0,0.08); }
+  .exp-card-title { font-family: 'Fraunces', serif; font-weight: 700; font-size: 1rem; color: var(--accent); margin-bottom: 8px; }
+  .exp-card-body { font-size: 0.85rem; color: #666; line-height: 1.7; }
+
+  .exp-table {
+    width: 100%; border-collapse: collapse; margin: 20px 0;
+    font-size: 0.9rem;
+  }
+  .exp-table th {
+    background: var(--accent); color: white; font-weight: 600;
+    padding: 12px 16px; text-align: left;
+  }
+  .exp-table td { padding: 11px 16px; border-bottom: 1px solid var(--border); }
+  .exp-table tr:nth-child(even) td { background: #f9f7f2; }
+
+  .callout {
+    background: var(--light-blue); border: 1px solid rgba(26,79,122,0.2);
+    border-radius: 8px; padding: 18px 22px; margin: 20px 0;
+    font-size: 0.9rem; color: var(--accent); line-height: 1.7;
+  }
+  .callout strong { display: block; margin-bottom: 4px; }
+
+  /* ─── FILE PAGE ─── */
+  #file { background: var(--cream); }
+
+  .file-body {
+    max-width: 900px; margin: 0 auto; padding: 50px 40px;
+  }
+  .file-top {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 30px; gap: 20px; flex-wrap: wrap;
+  }
+  .file-info h2 { font-family: 'Fraunces', serif; font-size: 1.6rem; color: var(--accent); }
+  .file-info p { font-size: 0.85rem; color: #888; margin-top: 4px; }
+  .file-info .file-badge {
+    display: inline-block; background: var(--accent); color: white;
+    font-size: 0.65rem; font-weight: 600; letter-spacing: 0.1em;
+    text-transform: uppercase; padding: 3px 10px; border-radius: 20px; margin-top: 8px;
+  }
+
+  .btn-download {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--teal); color: white;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600; font-size: 0.85rem;
+    letter-spacing: 0.05em; text-transform: uppercase;
+    padding: 13px 26px; border: none; border-radius: 6px;
+    cursor: pointer; text-decoration: none;
+    transition: all 0.25s;
+  }
+  .btn-download:hover { background: #185e54; transform: translateY(-2px); box-shadow: 0 8px 25px rgba(30,122,110,0.3); }
+
+  .pdf-frame-wrapper {
+    background: white; border: 1px solid var(--border);
+    border-radius: 12px; overflow: hidden;
+    box-shadow: 0 4px 40px rgba(0,0,0,0.1);
+  }
+  .pdf-frame-header {
+    background: #2c2c2c; padding: 12px 20px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .pdf-dot { width: 12px; height: 12px; border-radius: 50%; }
+  .pdf-frame-header span { font-size: 0.75rem; color: #aaa; margin-left: 8px; }
+
+  .pdf-embed { width: 100%; height: 700px; border: none; display: block; }
+
+  .pdf-fallback {
+    padding: 60px 40px; text-align: center;
+    background: #f9f9f9;
+  }
+  .pdf-fallback .icon { font-size: 3rem; margin-bottom: 16px; }
+  .pdf-fallback h3 { font-family: 'Fraunces', serif; font-size: 1.3rem; color: var(--accent); margin-bottom: 8px; }
+  .pdf-fallback p { color: #888; font-size: 0.9rem; margin-bottom: 20px; }
+
+  /* ─── QUIZZES HUB ─── */
+  #quizzes { background: var(--paper); }
+
+  .quiz-hub { max-width: 900px; margin: 0 auto; padding: 50px 40px; }
+
+  .quiz-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 20px; margin-top: 10px; }
+
+  .quiz-btn {
+    background: white; border: 2px solid var(--border);
+    border-radius: 12px; padding: 32px 20px;
+    cursor: pointer; text-align: center;
+    transition: all 0.3s; font-family: 'DM Sans', sans-serif;
+  }
+  .quiz-btn:hover { border-color: var(--accent); transform: translateY(-4px); box-shadow: 0 12px 40px rgba(26,79,122,0.12); }
+  .quiz-btn .quiz-num {
+    font-family: 'Fraunces', serif; font-size: 2.5rem; font-weight: 900;
+    color: var(--accent); line-height: 1; margin-bottom: 8px;
+  }
+  .quiz-btn .quiz-label { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #aaa; }
+  .quiz-btn .quiz-count { font-size: 0.75rem; color: #bbb; margin-top: 6px; }
+  .quiz-btn.completed { border-color: var(--teal); background: rgba(30,122,110,0.04); }
+  .quiz-btn.completed .quiz-num { color: var(--teal); }
+  .quiz-btn .score-badge {
+    display: none; background: var(--teal); color: white;
+    font-size: 0.65rem; font-weight: 700; padding: 2px 8px; border-radius: 20px; margin-top: 6px;
+  }
+  .quiz-btn.completed .score-badge { display: inline-block; }
+
+  .quiz-progress-bar {
+    background: var(--cream); border: 1px solid var(--border);
+    border-radius: 8px; padding: 20px 28px; margin-bottom: 30px;
+    display: flex; align-items: center; gap: 20px;
+  }
+  .qpb-label { font-size: 0.8rem; color: #888; white-space: nowrap; }
+  .qpb-track { flex: 1; height: 6px; background: var(--border); border-radius: 3px; overflow: hidden; }
+  .qpb-fill { height: 100%; background: linear-gradient(90deg, var(--teal), var(--accent)); border-radius: 3px; transition: width 0.5s ease; }
+  .qpb-score { font-family: 'Fraunces', serif; font-size: 1.2rem; font-weight: 700; color: var(--accent); white-space: nowrap; }
+
+  /* ─── QUIZ PAGE ─── */
+  #quiz-page { background: var(--paper); }
+
+  .quiz-container { max-width: 760px; margin: 0 auto; padding: 40px; }
+
+  .quiz-header-bar {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 32px; flex-wrap: wrap; gap: 16px;
+  }
+  .quiz-back-btn {
+    display: flex; align-items: center; gap: 6px;
+    background: none; border: 1px solid var(--border);
+    border-radius: 6px; padding: 8px 16px; cursor: pointer;
+    font-size: 0.85rem; color: #888; transition: all 0.2s;
+  }
+  .quiz-back-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+  .quiz-meta { text-align: right; }
+  .quiz-meta-title { font-family: 'Fraunces', serif; font-size: 1.2rem; color: var(--accent); }
+  .quiz-meta-sub { font-size: 0.75rem; color: #aaa; }
+
+  .progress-track {
+    height: 4px; background: var(--border); border-radius: 2px; overflow: hidden; margin-bottom: 8px;
+  }
+  .progress-fill { height: 100%; background: var(--accent); border-radius: 2px; transition: width 0.4s ease; }
+  .progress-label { font-size: 0.75rem; color: #aaa; margin-bottom: 32px; }
+
+  .question-card {
+    background: white; border: 1px solid var(--border);
+    border-radius: 14px; padding: 36px; margin-bottom: 20px;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.04);
+  }
+  .question-number { font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 12px; }
+  .question-text { font-size: 1.05rem; line-height: 1.7; color: var(--ink); font-weight: 500; margin-bottom: 28px; }
+
+  .options-list { display: flex; flex-direction: column; gap: 10px; }
+  .option-btn {
+    display: flex; align-items: center; gap: 14px;
+    background: none; border: 2px solid var(--border);
+    border-radius: 8px; padding: 14px 18px;
+    cursor: pointer; text-align: left;
+    font-family: 'DM Sans', sans-serif; font-size: 0.9rem; color: #555;
+    transition: all 0.2s;
+  }
+  .option-btn:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); background: var(--light-blue); }
+  .option-btn .opt-letter {
+    min-width: 28px; height: 28px; border-radius: 50%;
+    background: var(--cream); border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.75rem; font-weight: 700; color: #aaa;
+    transition: all 0.2s;
+  }
+  .option-btn:hover:not(:disabled) .opt-letter { background: var(--accent); border-color: var(--accent); color: white; }
+  .option-btn.selected { border-color: var(--accent); background: var(--light-blue); color: var(--accent); }
+  .option-btn.selected .opt-letter { background: var(--accent); border-color: var(--accent); color: white; }
+  .option-btn.correct { border-color: var(--teal); background: rgba(30,122,110,0.07); color: var(--teal); }
+  .option-btn.correct .opt-letter { background: var(--teal); border-color: var(--teal); color: white; }
+  .option-btn.wrong { border-color: var(--red); background: rgba(179,64,64,0.07); color: var(--red); }
+  .option-btn.wrong .opt-letter { background: var(--red); border-color: var(--red); color: white; }
+
+  .quiz-actions { display: flex; justify-content: space-between; align-items: center; margin-top: 28px; }
+  .btn-primary {
+    background: var(--accent); color: white;
+    font-family: 'DM Sans', sans-serif; font-weight: 600;
+    font-size: 0.85rem; letter-spacing: 0.06em; text-transform: uppercase;
+    padding: 13px 30px; border: none; border-radius: 6px;
+    cursor: pointer; transition: all 0.25s;
+  }
+  .btn-primary:hover { background: #15406b; transform: translateY(-2px); }
+  .btn-primary:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+
+  /* ─── RESULTS ─── */
+  .results-card {
+    background: white; border: 1px solid var(--border);
+    border-radius: 16px; padding: 50px 40px; text-align: center;
+    box-shadow: 0 4px 40px rgba(0,0,0,0.06);
+  }
+  .results-icon { font-size: 3rem; margin-bottom: 20px; }
+  .results-title { font-family: 'Fraunces', serif; font-size: 2rem; color: var(--ink); margin-bottom: 8px; }
+  .results-subtitle { font-size: 0.9rem; color: #aaa; margin-bottom: 32px; }
+  .results-score-ring {
+    width: 140px; height: 140px; border-radius: 50%;
+    background: conic-gradient(var(--accent) var(--pct, 0%), var(--cream) 0%);
+    margin: 0 auto 16px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .results-score-inner {
+    width: 110px; height: 110px; border-radius: 50%; background: white;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+  }
+  .results-score-num { font-family: 'Fraunces', serif; font-size: 2rem; font-weight: 900; color: var(--accent); line-height: 1; }
+  .results-score-of { font-size: 0.7rem; color: #aaa; margin-top: 2px; }
+  .results-pct { font-size: 1rem; color: #888; margin-bottom: 32px; }
+  .results-message { font-size: 1.05rem; font-style: italic; color: #666; margin-bottom: 32px; }
+  .results-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .btn-outline {
+    background: none; border: 2px solid var(--border);
+    color: #888; font-family: 'DM Sans', sans-serif;
+    font-weight: 600; font-size: 0.85rem;
+    padding: 12px 26px; border-radius: 6px; cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--ink); color: #555;
+    padding: 40px; text-align: center;
+    border-top: 1px solid #1a1a1a;
+    font-size: 0.85rem; line-height: 1.8;
+  }
+  footer .footer-names { color: #888; margin-bottom: 4px; }
+  footer .footer-sub { color: #444; font-size: 0.75rem; }
+  footer .footer-sep { color: #2a2a2a; margin: 0 8px; }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; } to { opacity: 1; }
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 768px) {
+    nav { padding: 0 20px; }
+    .nav-links { display: none; flex-direction: column; position: absolute; top: 60px; left: 0; right: 0; background: var(--ink); padding: 16px; border-bottom: 1px solid #222; }
+    .nav-links.open { display: flex; }
+    .hamburger { display: flex; }
+    .section-header { padding: 40px 24px; }
+    .exp-body { grid-template-columns: 1fr; }
+    .exp-sidebar { position: static; height: auto; border-right: none; border-bottom: 1px solid var(--border); display: flex; flex-wrap: wrap; padding: 16px; gap: 4px; }
+    .exp-nav-item { padding: 6px 14px; font-size: 0.78rem; border-left: none; border-bottom: 2px solid transparent; }
+    .exp-nav-item.active { border-bottom-color: var(--accent); border-left-color: transparent; }
+    .exp-content { padding: 30px 24px; }
+    .file-body { padding: 30px 20px; }
+    .quiz-hub { padding: 30px 20px; }
+    .quiz-container { padding: 24px 20px; }
+    .question-card { padding: 24px 20px; }
+    .home-content { padding: 60px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Chem<span>K</span></div>
+  <div class="nav-links" id="navLinks">
+    <button onclick="showPage('home')" class="active" id="nav-home">Home</button>
+    <button onclick="showPage('explanation')" id="nav-explanation">Explanation</button>
+    <button onclick="showPage('file')" id="nav-file">File</button>
+    <button onclick="showPage('quizzes')" id="nav-quizzes">Quizzes</button>
+  </div>
+  <div class="hamburger" onclick="toggleNav()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HOME -->
+<div class="page active" id="home">
+  <div class="home-bg"></div>
+  <div class="home-grid"></div>
+  <div class="home-content">
+    <div class="home-eyebrow">Grade 12 · Chemistry Project · S'26</div>
+    <h1 class="home-title">Chemical<br><span class="highlight">Kinetics</span></h1>
+    <p class="home-subtitle">Explore how fast reactions happen, the mathematics of rate laws, and what controls reaction order — from zero to second order.</p>
+    <button class="home-cta" onclick="showPage('explanation')">
+      Start Exploring
+      <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+    </button>
+    <div class="home-cards">
+      <div class="home-card" onclick="showPage('explanation')">
+        <div class="home-card-icon">📐</div>
+        <div class="home-card-title">Explanation</div>
+        <div class="home-card-desc">Rate laws, reaction orders, integrated laws</div>
+      </div>
+      <div class="home-card" onclick="showPage('file')">
+        <div class="home-card-icon">📄</div>
+        <div class="home-card-title">PDF File</div>
+        <div class="home-card-desc">View and download the full project PDF</div>
+      </div>
+      <div class="home-card" onclick="showPage('quizzes')">
+        <div class="home-card-icon">🧪</div>
+        <div class="home-card-title">Quizzes</div>
+        <div class="home-card-desc">5 quizzes · 10 questions each · test your knowledge</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- EXPLANATION -->
+<div class="page" id="explanation">
+  <div class="section-header">
+    <div class="section-tag">Chapter Contents</div>
+    <h1 class="section-title">Chemical Kinetics</h1>
+    <p class="section-desc">A comprehensive guide covering reaction rates, rate laws, and reaction orders for Grade 12.</p>
+  </div>
+  <div class="exp-body">
+    <div class="exp-sidebar">
+      <div class="exp-sidebar-title">Topics</div>
+      <button class="exp-nav-item active" onclick="showExpSection('rate', this)">1.1 Rate of Reaction</button>
+      <button class="exp-nav-item" onclick="showExpSection('laws', this)">1.2 Rate Laws & Order</button>
+      <button class="exp-nav-item" onclick="showExpSection('zero', this)">1.3 Zero-Order</button>
+      <button class="exp-nav-item" onclick="showExpSection('first', this)">1.4 First-Order</button>
+      <button class="exp-nav-item" onclick="showExpSection('second', this)">1.5 Second-Order</button>
+      <button class="exp-nav-item" onclick="showExpSection('determination', this)">1.6 Determination</button>
+      <button class="exp-nav-item" onclick="showExpSection('summary', this)">Summary Table</button>
+    </div>
+    <div class="exp-content">
+
+      <!-- 1.1 -->
+      <div class="exp-section active" id="exp-rate">
+        <h2 class="exp-h1">Rate of Reaction</h2>
+        <div class="exp-divider"></div>
+        <p class="exp-lead">Chemical kinetics studies how fast reactions occur and the molecular pathways by which reactants transform into products.</p>
+        <p class="exp-para">The <strong>rate of a reaction</strong> is defined as the change in concentration of a reactant or product per unit time. For a reaction where A is consumed, the rate is expressed as a positive quantity: <em>−Δ[A]/Δt</em>.</p>
+        <p class="exp-para">For a general reaction <strong>aA + bB → cC + dD</strong>, the rates of all species are related through their stoichiometric coefficients:</p>
+        <div class="formula-box">
+          <div class="formula-label">Stoichiometric Rate Relation</div>
+          Rate = −(1/a)(Δ[A]/Δt) = −(1/b)(Δ[B]/Δt) = (1/c)(Δ[C]/Δt) = (1/d)(Δ[D]/Δt)
+        </div>
+        <p class="exp-para">This means that if oxygen disappears twice as fast as a product forms, their stoichiometric coefficients reflect that ratio. Always divide by the coefficient to get the <em>overall reaction rate</em>.</p>
+        <div class="callout">
+          <strong>💡 Real-Life Application</strong>
+          In industrial chemistry, controlling reaction rate is critical — e.g., the Haber process for ammonia synthesis uses high pressure and temperature to achieve economically viable rates.
+        </div>
+      </div>
+
+      <!-- 1.2 -->
+      <div class="exp-section" id="exp-laws">
+        <h2 class="exp-h1">Rate Laws & Order of Reaction</h2>
+        <div class="exp-divider"></div>
+        <p class="exp-lead">A rate law describes mathematically how the reaction rate depends on the concentration of reactants.</p>
+        <div class="formula-box">
+          <div class="formula-label">General Rate Law</div>
+          Rate = k [A]ᵐ [B]ⁿ
+        </div>
+        <p class="exp-para">Where <strong>k</strong> is the rate constant, <strong>m</strong> is the order with respect to A, and <strong>n</strong> is the order with respect to B. The <strong>overall reaction order</strong> is m + n.</p>
+        <div class="exp-grid">
+          <div class="exp-card">
+            <div class="exp-card-title">Rate Constant (k)</div>
+            <div class="exp-card-body">Specific to each reaction and temperature. Units depend on overall reaction order.</div>
+          </div>
+          <div class="exp-card">
+            <div class="exp-card-title">Reaction Order (n)</div>
+            <div class="exp-card-body">Must be determined experimentally — it cannot be deduced from the balanced equation alone.</div>
+          </div>
+          <div class="exp-card">
+            <div class="exp-card-title">Method of Initial Rates</div>
+            <div class="exp-card-body">Vary one reactant concentration while holding others constant. Compare how the rate changes.</div>
+          </div>
+        </div>
+        <p class="exp-para">To determine the order for reactant A, use:</p>
+        <div class="formula-box">
+          <div class="formula-label">Order Determination</div>
+          m = log(Rate₂ / Rate₁) / log([A]₂ / [A]₁)
+        </div>
+        <div class="callout">
+          <strong>📌 Important Rule</strong>
+          Doubling [A] and rate doubles → first order (m=1). Rate quadruples → second order (m=2). Rate unchanged → zero order (m=0).
+        </div>
+      </div>
+
+      <!-- 1.3 -->
+      <div class="exp-section" id="exp-zero">
+        <h2 class="exp-h1">Zero-Order Reactions</h2>
+        <div class="exp-divider"></div>
+        <p class="exp-lead">In a zero-order reaction, the rate is <em>independent</em> of the concentration of reactant. Concentration⁰ = 1, so the rate equals the rate constant.</p>
+        <div class="formula-box">
+          <div class="formula-label">Zero-Order Equations</div>
+          Rate = k<br><br>
+          Integrated: [A] = [A]₀ − kt<br><br>
+          Half-life: t½ = [A]₀ / 2k
+        </div>
+        <p class="exp-para">The <strong>graph of [A] vs time</strong> produces a straight line with a slope of −k.</p>
+        <p class="exp-para">Note that for zero-order reactions, the half-life <em>decreases</em> over time as [A]₀ decreases — unlike first-order reactions.</p>
+        <div class="callout">
+          <strong>💡 Real-Life Example</strong>
+          Enzymatic reactions can be zero-order when the enzyme is saturated with substrate — the rate is then limited only by enzyme activity, not substrate concentration.
+        </div>
+      </div>
+
+      <!-- 1.4 -->
+      <div class="exp-section" id="exp-first">
+        <h2 class="exp-h1">First-Order Reactions</h2>
+        <div class="exp-divider"></div>
+        <p class="exp-lead">The rate is directly proportional to the concentration of one reactant. These are among the most common in chemistry and biology.</p>
+        <div class="formula-box">
+          <div class="formula-label">First-Order Equations</div>
+          Rate = k[A]<br><br>
+          Integrated: ln[A] = ln[A]₀ − kt<br><br>
+          Half-life: t½ = 0.693 / k
+        </div>
+        <p class="exp-para">The <strong>graph of ln[A] vs time</strong> gives a straight line with slope = −k. The key feature is that the half-life is <em>constant</em> — it does not depend on initial concentration.</p>
+        <div class="exp-grid">
+          <div class="exp-card">
+            <div class="exp-card-title">Constant Half-Life</div>
+            <div class="exp-card-body">t½ = 0.693/k — does not change with concentration. This is unique to first-order reactions.</div>
+          </div>
+          <div class="exp-card">
+            <div class="exp-card-title">Radioactive Decay</div>
+            <div class="exp-card-body">All radioactive decay processes are first-order reactions. Carbon-14 dating relies on this.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1.5 -->
+      <div class="exp-section" id="exp-second">
+        <h2 class="exp-h1">Second-Order Reactions</h2>
+        <div class="exp-divider"></div>
+        <p class="exp-lead">The rate depends on the square of the concentration of one reactant (or the product of two reactants' concentrations).</p>
+        <div class="formula-box">
+          <div class="formula-label">Second-Order Equations</div>
+          Rate = k[A]²<br><br>
+          Integrated: 1/[A] = 1/[A]₀ + kt<br><br>
+          Half-life: t½ = 1 / (k[A]₀)
+        </div>
+        <p class="exp-para">The <strong>graph of 1/[A] vs time</strong> gives a straight line with slope = +k.</p>
+        <p class="exp-para">Unlike first-order, the half-life <em>increases</em> as the reaction proceeds and [A]₀ decreases. Each successive half-life is longer than the previous one.</p>
+        <div class="callout">
+          <strong>📌 Identifying Second-Order</strong>
+          If you plot [A] vs t and ln[A] vs t and neither is linear, but 1/[A] vs t IS linear → the reaction is second-order.
+        </div>
+      </div>
+
+      <!-- 1.6 -->
+      <div class="exp-section" id="exp-determination">
+        <h2 class="exp-h1">Determination of Reaction Order</h2>
+        <div class="exp-divider"></div>
+        <p class="exp-lead">Two main methods are used to experimentally determine the order of a reaction: the Method of Initial Rates and the Graphical Method.</p>
+        <h3 style="font-family:'Fraunces',serif; color:var(--accent); margin-bottom:12px; font-size:1.1rem;">Method of Initial Rates</h3>
+        <p class="exp-para">Hold all concentrations constant except one, and measure how the initial rate changes. Use the formula:</p>
+        <div class="formula-box">
+          <div class="formula-label">Order from Initial Rates</div>
+          m = log(Rate₂ / Rate₁) / log([A]₂ / [A]₁)
+        </div>
+        <h3 style="font-family:'Fraunces',serif; color:var(--accent); margin-bottom:12px; font-size:1.1rem; margin-top:28px;">Graphical Method</h3>
+        <p class="exp-para">Plot concentration data in different forms and see which produces a straight line:</p>
+        <table class="exp-table">
+          <thead><tr><th>Plot</th><th>Order</th><th>Slope</th></tr></thead>
+          <tbody>
+            <tr><td>[A] vs t</td><td>Zero Order</td><td>−k</td></tr>
+            <tr><td>ln[A] vs t</td><td>First Order</td><td>−k</td></tr>
+            <tr><td>1/[A] vs t</td><td>Second Order</td><td>+k</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- SUMMARY -->
+      <div class="exp-section" id="exp-summary">
+        <h2 class="exp-h1">Summary Table</h2>
+        <div class="exp-divider"></div>
+        <p class="exp-para">Quick reference for all three reaction orders covered in this project:</p>
+        <table class="exp-table">
+          <thead><tr><th>Property</th><th>Zero Order</th><th>First Order</th><th>Second Order</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Rate Law</strong></td><td>Rate = k</td><td>Rate = k[A]</td><td>Rate = k[A]²</td></tr>
+            <tr><td><strong>Integrated Law</strong></td><td>[A] = [A]₀ − kt</td><td>ln[A] = ln[A]₀ − kt</td><td>1/[A] = 1/[A]₀ + kt</td></tr>
+            <tr><td><strong>Half-Life</strong></td><td>[A]₀ / 2k</td><td>0.693 / k</td><td>1 / (k[A]₀)</td></tr>
+            <tr><td><strong>Linear Graph</strong></td><td>[A] vs t</td><td>ln[A] vs t</td><td>1/[A] vs t</td></tr>
+            <tr><td><strong>Slope</strong></td><td>−k</td><td>−k</td><td>+k</td></tr>
+            <tr><td><strong>Units of k</strong></td><td>M·s⁻¹</td><td>s⁻¹</td><td>M⁻¹·s⁻¹</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+  </div>
+  <footer>
+    <div class="footer-names">Andrew Hany &nbsp;·&nbsp; Mousa Sameh &nbsp;·&nbsp; Kerolos Sameh</div>
+    <div class="footer-sub">Grade 12 Chemistry Project <span class="footer-sep">|</span> S'26 <span class="footer-sep">|</span> Supervised by Mr. Mostafa Fawzy</div>
+  </footer>
+</div>
+
+<!-- FILE -->
+<div class="page" id="file">
+  <div class="section-header">
+    <div class="section-tag">Project Document</div>
+    <h1 class="section-title">Full PDF File</h1>
+    <p class="section-desc">View the complete Chemical Kinetics project document below, or download it.</p>
+  </div>
+  <div class="file-body">
+    <div class="file-top">
+      <div class="file-info">
+        <h2>Chemical Kinetics — Grade 12</h2>
+        <p>Full project including explanations, test bank &amp; URT passage</p>
+        <span class="file-badge">PDF · 30 Pages</span>
+      </div>
+      <a class="btn-download" href="https://drive.google.com/uc?export=download&id=1apymJCcqbRWnPXbWmbb8-iy9NFRlll4K" target="_blank">
+        <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+        Download File
+      </a>
+    </div>
+    <div class="pdf-frame-wrapper">
+      <div class="pdf-frame-header">
+        <div class="pdf-dot" style="background:#ff5f57"></div>
+        <div class="pdf-dot" style="background:#febc2e"></div>
+        <div class="pdf-dot" style="background:#28c840"></div>
+        <span>Chemical Kinetics Project.pdf</span>
+      </div>
+      <iframe
+        class="pdf-embed"
+        src="https://drive.google.com/file/d/1apymJCcqbRWnPXbWmbb8-iy9NFRlll4K/preview"
+        allow="autoplay">
+      </iframe>
+    </div>
+  </div>
+  <footer>
+    <div class="footer-names">Andrew Hany &nbsp;·&nbsp; Mousa Sameh &nbsp;·&nbsp; Kerolos Sameh</div>
+    <div class="footer-sub">Grade 12 Chemistry Project <span class="footer-sep">|</span> S'26 <span class="footer-sep">|</span> Supervised by Mr. Mostafa Fawzy</div>
+  </footer>
+</div>
+
+<!-- QUIZZES HUB -->
+<div class="page" id="quizzes">
+  <div class="section-header">
+    <div class="section-tag">Practice Tests</div>
+    <h1 class="section-title">Quizzes</h1>
+    <p class="section-desc">5 quizzes · 10 questions each. Test your understanding of chemical kinetics.</p>
+  </div>
+  <div class="quiz-hub">
+    <div class="quiz-progress-bar">
+      <div class="qpb-label">Overall Progress</div>
+      <div class="qpb-track"><div class="qpb-fill" id="overallFill" style="width:0%"></div></div>
+      <div class="qpb-score" id="overallScore">0 / 50</div>
+    </div>
+    <div class="quiz-grid" id="quizGrid">
+      <!-- filled by JS -->
+    </div>
+  </div>
+  <footer>
+    <div class="footer-names">Andrew Hany &nbsp;·&nbsp; Mousa Sameh &nbsp;·&nbsp; Kerolos Sameh</div>
+    <div class="footer-sub">Grade 12 Chemistry Project <span class="footer-sep">|</span> S'26 <span class="footer-sep">|</span> Supervised by Mr. Mostafa Fawzy</div>
+  </footer>
+</div>
+
+<!-- QUIZ PAGE -->
+<div class="page" id="quiz-page">
+  <div class="quiz-container">
+    <div class="quiz-header-bar">
+      <button class="quiz-back-btn" onclick="backToQuizzes()">
+        <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19 12H5m7-7l-7 7 7 7"/></svg>
+        All Quizzes
+      </button>
+      <div class="quiz-meta">
+        <div class="quiz-meta-title" id="quizTitle"></div>
+        <div class="quiz-meta-sub" id="quizSubtitle"></div>
+      </div>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="progress-label" id="progressLabel"></div>
+    <div id="quizContent"></div>
+  </div>
+</div>
+
+<script>
+// ─── DATA ───
+const quizData = [
+  // Quiz 1 (Q1-10)
+  [
+    { q:"The average rate of disappearance of ozone: 2O₃(g) → 3O₂(g) is 7.25×10⁻³ atm/s. What is the rate of appearance of O₂?", opts:["10.9×10⁻³ atm/s","7.25×10⁻³ atm/s","4.83×10⁻³ atm/s","1.91×10⁻³ atm/s"], ans:0 },
+    { q:"BrO₃⁻ + 5Br⁻ + 6H⁺ → 3Br₂ + 3H₂O. If −Δ[Br⁻]/Δt = 2.2×10⁻³ mol/L·s, what is Δ[Br₂]/Δt?", opts:["1.3×10⁻³","2.2×10⁻³","3.7×10⁻³","1.1×10⁻³"], ans:0 },
+    { q:"2H₂ + O₂ → 2H₂O. What is the ratio of initial rate of appearance of water to disappearance of oxygen?", opts:["1:1","2:1","1:2","2:2"], ans:1 },
+    { q:"4NH₃ + 7O₂ → 4NO₂ + 6H₂O. If rate of disappearance of O₂ is X, what is rate of appearance of H₂O?", opts:["1.2X","1.1X","0.86X","0.58X"], ans:2 },
+    { q:"For 5A + 5B → 2C + 2D, rate = 0.0223 M/s. What is the rate of change of A?", opts:["−0.0223 M/s","0.112 M/s","−0.112 M/s","−0.00446 M/s"], ans:2 },
+    { q:"For X → Y + Z, which is a possible rate law?", opts:["Rate = k[X]","Rate = k[Y]","Rate = k[Y][Z]","Rate = k[X][Y]"], ans:0 },
+    { q:"For Rate = k[A]ⁿ[B]ᵐ, how are exponents n and m determined?", opts:["From balanced equation","From subscripts","From coefficients","By experiment"], ans:3 },
+    { q:"NO + O₂ data: [NO]=1×10¹⁸, [O₂]=1×10¹⁸, rate=2×10¹⁶; [NO]=2×10¹⁸, rate=8×10¹⁶. What is rate law?", opts:["Rate = k[NO][O₂]","Rate = k[NO][O₂]²","Rate = k[NO]²[O₂]","Rate = k[NO]²"], ans:2 },
+    { q:"For A + 2B → C + 2D: [A]=0.150M, [B]=0.150M, rate=8.00×10⁻³; [A]=0.150M, [B]=0.300M, rate=1.60×10⁻². What is order w.r.t. B?", opts:["0","1","2","3"], ans:1 },
+    { q:"For A + 2B → C + 2D: [A]=0.150M, [B]=0.150M, rate=8.00×10⁻³; [A]=0.300M, [B]=0.150M, rate=3.20×10⁻². What is order w.r.t. A?", opts:["0","1","2","3"], ans:2 },
+  ],
+  // Quiz 2 (Q11-20)
+  [
+    { q:"For 2Fe(CN)₆³⁻ + 2I⁻ → products, runs show rate doubles when [I⁻] doubles and quadruples when [Fe³⁻] doubles. What is the rate law?", opts:["k[Fe³⁻]²[I⁻]²","k[Fe³⁻]²[I⁻]","k[Fe³⁻]²[I⁻] (products don't affect)","k[Fe³⁻][I⁻]²"], ans:2 },
+    { q:"For the rate law in Q11, using Run 1 (rate=1×10⁻⁵, [Fe³⁻]=0.01, [I⁻]=0.01), what is K?", opts:["10⁷ M⁻⁵s⁻¹","10³ M⁻³s⁻¹","10 M⁻²s⁻¹","50 M⁻²s⁻¹"], ans:2 },
+    { q:"For A+2B→C+2D with rate law found (order A=2, order B=1), what is the overall order?", opts:["0","1","2","3"], ans:3 },
+    { q:"For A+2B→C+2D, k=2.37, rate=k[A]²[B]. What is the rate constant numerical value?", opts:["0.053","1.19","2.37","5.63"], ans:2 },
+    { q:"For A+2B→C+2D, first trial [A]=0.150M, [B]=0.150M, Δ[C]/Δt=8.00×10⁻³. What is Δ[B]/Δt?", opts:["8.00×10⁻³","1.60×10⁻²","3.20×10⁻²","4.00×10⁻³"], ans:1 },
+    { q:"For A+2B→C+2D with k=2.37, Rate=k[A]²[B]. If [A]=0.200M, [B]=0.500M, what is Δ[C]/Δt?", opts:["4.74×10⁻²","2.37×10⁻¹","1.19×10⁻¹","8.23×10⁻²"], ans:0 },
+    { q:"For H₂O₂+3I⁻+2H⁺→I₃⁻+2H₂O, doubling [I⁻] doubles rate, doubling [H₂O₂] doubles rate, [H⁺] change has no effect. Rate law is:", opts:["k[H₂O₂][I⁻][H⁺]","k[H₂O₂]²[I⁻]²[H⁺]²","k[I⁻][H⁺]","k[H₂O₂][I⁻]"], ans:3 },
+    { q:"For rate=k[H₂O₂][I⁻] with Run I (rate=0.137, [H₂O₂]=0.100, [I⁻]=5×10⁻⁴), k ≈", opts:["2710","2.74×10⁴","137","108"], ans:0 },
+    { q:"For 2MnO₄⁻+5H₂C₂O₄+6H⁺→2Mn²⁺+10CO₂+8H₂O: doubling [MnO₄⁻] quadruples rate, doubling [H₂C₂O₄] doubles rate, doubling [H⁺] has no effect. Rate law:", opts:["k[MnO₄⁻]²[H₂C₂O₄]⁵[H⁺]⁶","k[MnO₄⁻]²[H₂C₂O₄][H⁺]","k[MnO₄⁻][H₂C₂O₄][H⁺]","k[MnO₄⁻]²[H₂C₂O₄]"], ans:3 },
+    { q:"For rate=k[MnO₄⁻]²[H₂C₂O₄] with [MnO₄⁻]=1×10⁻³, [H₂C₂O₄]=1×10⁻³, rate=2×10⁻⁴, what is k?", opts:["2×10⁵ M·s⁻¹","2×10⁵ M⁻²·s⁻¹","200 M⁻¹·s⁻¹","200 M⁻²·s⁻¹"], ans:1 },
+  ],
+  // Quiz 3 (Q21-30)
+  [
+    { q:"Mechanism I for H₂O₂+I⁻ reaction: Step 1: H₂O₂+I⁻→H₂O+OI⁻. The rate law is k[H₂O₂][I⁻]. Which mechanism/step fits?", opts:["Mechanism I, step 1","Mechanism I, step 2","Mechanism II, step 1","Mechanism II, step 2"], ans:0 },
+    { q:"2NO+H₂→N₂O+H₂O. Exp1: [NO]=6.4×10⁻³, [H₂]=2.2×10⁻³, rate=2.7×10⁻⁵. Exp2: [NO]=12.8×10⁻³, rate=1.1×10⁻⁴. Order of NO is 2. Order of H₂ is 1. Rate law:", opts:["Rate=k[NO]","Rate=k[NO]²","Rate=k[NO]²[H₂]","Rate=k[NO][H₂]"], ans:2 },
+    { q:"For 2NO+H₂→N₂O+H₂O with rate=k[NO]²[H₂], using exp1 data, k ≈", opts:["0.66","4.2×10⁻³","870","300"], ans:3 },
+    { q:"For rate=k[NO]²[H₂], what are units of k?", opts:["L/mol·s","L²/mol²·s","mol/L·s","s⁻²"], ans:1 },
+    { q:"For 2NO+H₂→N₂O+H₂O with rate=k[NO]²[H₂], what is overall order?", opts:["3","2","1","0"], ans:0 },
+    { q:"For H₂SeO₃+6I⁻+4H⁺→2I₃⁻+3H₂O+Se: doubling [H₂SeO₃] doubles rate, doubling [H⁺] quadruples rate, doubling [I⁻] gives 8× rate. Rate law:", opts:["k[H₂SeO₃][H⁺][I⁻]","k[H₂SeO₃][H⁺]²[I⁻]","k[H₂SeO₃][H⁺][I⁻]²","k[H₂SeO₃][H⁺]²[I⁻]³"], ans:3 },
+    { q:"For rate=k[H₂SeO₃][H⁺]²[I⁻]³, using Run1 (rate=1.66×10⁻⁷, [H₂SeO₃]=1×10⁻⁴, [H⁺]=2×10⁻², [I⁻]=2×10⁻²), k ≈", opts:["5.2×10⁵","2.1×10²","4.2","1.9×10⁻⁶"], ans:0 },
+    { q:"For A+B→C: [A]=0.16, [B]=0.15, rate=0.08; [A]=0.16, [B]=0.30, rate=0.30; [A]=0.08, [B]=0.30, rate=0.08. Rate law:", opts:["k[A][B]","k[A]²[B]","k[A][B]²","k[A]²[B]²"], ans:3 },
+    { q:"For rate=k[A]²[B]², using [A]=0.16, [B]=0.15, rate=0.08, k ≈", opts:["140","79","119","164"], ans:0 },
+    { q:"For rate=k[A]²[B]², what are units of k?", opts:["L/mol·s","L²/mol²·s","mol/L·s","L³/mol³·s"], ans:3 },
+  ],
+  // Quiz 4 (Q31-40)
+  [
+    { q:"For rate=k[A]²[B]², what is overall order?", opts:["4","3","2","1"], ans:0 },
+    { q:"2NO+2H₂→N₂+2H₂O: [NO]=0.10, [H₂]=0.20, rate=0.0150; [NO]=0.10, [H₂]=0.30, rate=0.0225; [NO]=0.20, [H₂]=0.20, rate=0.0600. Value of k:", opts:["7.5","3.0×10⁻³","380","0.75"], ans:0 },
+    { q:"For A, B, C data: [A]=0.1, [B]=0.2, [C]=0.3, rate=0.063; [A]=0.6, [B]=0.4, [C]=0.2, rate=0.168; [A]=0.6, [B]=0.2, [C]=0.2, rate=0.168. B order is 0. Rate law:", opts:["k[A][B][C]","k[A][B][C]²","k[A][C]","k[A][C]²"], ans:3 },
+    { q:"For Cr³⁺ oxidation: relative rate 1 with [Ce⁴⁺]=2×10⁻³; rate 4 with [Ce⁴⁺]=4×10⁻³ (same others). Order of Ce⁴⁺:", opts:["1","2","3","-1"], ans:1 },
+    { q:"For same reaction: relative rate 1 with [Ce³⁺]=1×10⁻²; rate 2 with [Ce⁴⁺] doubled but [Ce³⁺]=2×10⁻². Ce³⁺ appears to inhibit. Order of Ce³⁺:", opts:["1","2","3","-1"], ans:3 },
+    { q:"For order of Cr³⁺: rate 1 with [Cr³⁺]=3×10⁻²; rate 16 with [Cr³⁺]=6×10⁻² and [Ce⁴⁺] doubled. Comparing correctly, order of Cr³⁺:", opts:["1","2","3","-1"], ans:0 },
+    { q:"Rate = k[A][B]². If [B] is tripled from 0.1 to 0.3M, rate increases by factor:", opts:["2","6","12","9"], ans:3 },
+    { q:"A+B reaction timed until color change: [A]=0.100, [B]=0.140, time=25s; [A]=0.100, [B]=0.070, time=100s. When [B] halves, time quadruples → order in B:", opts:["2","1/2","0","1"], ans:0 },
+    { q:"For 2N₂O₅(g)→4NO₂+O₂, ln[N₂O₅] vs t gives straight line. Order is:", opts:["0","1","2","3"], ans:1 },
+    { q:"For N₂O₅ data: at t=0, [N₂O₅]=1.24×10⁻²; at t=10min, [N₂O₅]=0.92×10⁻². [O₂] at t=10min =", opts:["2.0×10⁻⁴","0.32×10⁻²","0.16×10⁻²","0.64×10⁻²"], ans:2 },
+  ],
+  // Quiz 5 (Q41-50)
+  [
+    { q:"For 2N₂O₅→4NO₂+O₂, Δ[N₂O₅]/Δt from t=0 to t=10 = −3.2×10⁻⁴ mol/L·min. Initial rate of NO₂ production ≈", opts:["7.4×10⁻⁴","3.2×10⁻⁴","1.24×10⁻²","1.6×10⁻⁴"], ans:0 },
+    { q:"For A+3B→C+2D: ln[A] vs t is linear with slope −5.0×10⁻² s⁻¹ when [B]=5.0M. n (order in A) =", opts:["0","0.5","1","2"], ans:2 },
+    { q:"Same reaction, slope = −5.0×10⁻² at [B]=5.0M and −7.1×10⁻² at [B]=10.0M. m (order in B) =", opts:["0","0.5","1","1.5"], ans:1 },
+    { q:"With n=1, m=0.5, slope₁=k_obs₁=k×[B]₀^0.5=5.0×10⁻², [B]₀=5.0M. k ≈", opts:["22","10","50","1.1"], ans:0 },
+    { q:"For which order is half-life proportional to 1/k?", opts:["Zero order","First order","Second order","All of the above"], ans:3 },
+    { q:"aA→Products: [A]₀=6.0M, first half-life=56min, second half-life=28min (decreasing). This indicates:", opts:["Zero order","First order","Second order","Cannot determine"], ans:2 },
+    { q:"For aA→Products: [A]₀=6.0M, t½(1)=56min, t½(2)=28min (2nd order). [A] at t=105.9min ≈", opts:["5.7M","12M","0.68M","0.33M"], ans:3 },
+    { q:"aA→Products: [A]₀=4.2M, t½(1)=56min, t½(2)=28min (2nd order). k (without units) ≈", opts:["7.5×10⁻²","4.3×10⁻³","3.7×10⁻²","8.5×10⁻³"], ans:2 },
+    { q:"A first-order reaction is 45% complete at 43 minutes. Half-life ≈", opts:["50 min","37 min","2.7 h","62 min"], ans:0 },
+    { q:"For a zero-order reaction, a plot of [A] vs time gives a straight line. The slope equals:", opts:["+k","−k","k²","1/k"], ans:1 },
+  ],
+];
+
+const quizTitles = ["Rate of Reaction Basics","Rate Laws & Determination","Reaction Mechanisms","Integrated Rate Laws","Half-Lives & Order"];
+const quizScores = [null, null, null, null, null];
+
+let currentQuiz = 0;
+let currentQ = 0;
+let userAnswers = [];
+let submitted = false;
+
+// ─── NAV ───
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.nav-links button').forEach(b => b.classList.remove('active'));
+  const navId = id === 'quiz-page' ? 'nav-quizzes' : `nav-${id}`;
+  const navBtn = document.getElementById(navId);
+  if (navBtn) navBtn.classList.add('active');
+  window.scrollTo(0, 0);
+  if (id === 'quizzes') renderQuizHub();
+  document.getElementById('navLinks').classList.remove('open');
+}
+
+function toggleNav() {
+  document.getElementById('navLinks').classList.toggle('open');
+}
+
+// ─── EXPLANATION ───
+function showExpSection(id, btn) {
+  document.querySelectorAll('.exp-section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.exp-nav-item').forEach(b => b.classList.remove('active'));
+  document.getElementById('exp-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+
+// ─── QUIZ HUB ───
+function renderQuizHub() {
+  const grid = document.getElementById('quizGrid');
+  grid.innerHTML = '';
+  let totalScore = 0, totalDone = 0;
+  quizScores.forEach((score, i) => {
+    const completed = score !== null;
+    if (completed) { totalScore += score; totalDone++; }
+    const btn = document.createElement('div');
+    btn.className = 'quiz-btn' + (completed ? ' completed' : '');
+    btn.innerHTML = `
+      <div class="quiz-num">${i+1}</div>
+      <div class="quiz-label">Quiz ${i+1}</div>
+      <div class="quiz-count">10 questions</div>
+      <div class="score-badge">${score}/10</div>
+    `;
+    btn.onclick = () => startQuiz(i);
+    grid.appendChild(btn);
+  });
+  const pct = totalDone > 0 ? Math.round((totalScore / (totalDone * 10)) * 100) : 0;
+  document.getElementById('overallFill').style.width = (totalDone / 5 * 100) + '%';
+  document.getElementById('overallScore').textContent = `${totalScore} / ${totalDone * 10} pts`;
+}
+
+// ─── QUIZ ───
+function startQuiz(idx) {
+  currentQuiz = idx;
+  currentQ = 0;
+  userAnswers = new Array(10).fill(null);
+  submitted = false;
+  showPage('quiz-page');
+  document.getElementById('quizTitle').textContent = `Quiz ${idx+1}`;
+  document.getElementById('quizSubtitle').textContent = quizTitles[idx];
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const q = quizData[currentQuiz][currentQ];
+  const total = 10;
+  document.getElementById('progressFill').style.width = ((currentQ / total) * 100) + '%';
+  document.getElementById('progressLabel').textContent = `Question ${currentQ + 1} of ${total}`;
+
+  const content = document.getElementById('quizContent');
+  content.innerHTML = `
+    <div class="question-card">
+      <div class="question-number">Question ${currentQ + 1}</div>
+      <div class="question-text">${q.q}</div>
+      <div class="options-list" id="optsList">
+        ${q.opts.map((o, i) => `
+          <button class="option-btn ${userAnswers[currentQ] === i ? 'selected' : ''}" onclick="selectAnswer(${i})">
+            <span class="opt-letter">${'ABCD'[i]}</span>
+            ${o}
+          </button>
+        `).join('')}
+      </div>
+    </div>
+    <div class="quiz-actions">
+      <button class="btn-outline" onclick="prevQuestion()" ${currentQ === 0 ? 'disabled style="opacity:0.3"' : ''}>← Previous</button>
+      <span style="font-size:0.8rem;color:#aaa">${userAnswers.filter(a=>a!==null).length}/10 answered</span>
+      ${currentQ < 9
+        ? `<button class="btn-primary" onclick="nextQuestion()">Next →</button>`
+        : `<button class="btn-primary" onclick="submitQuiz()" ${userAnswers.filter(a=>a!==null).length < 10 ? '' : ''}>Submit Quiz</button>`
+      }
+    </div>
+  `;
+}
+
+function selectAnswer(idx) {
+  if (submitted) return;
+  userAnswers[currentQ] = idx;
+  document.querySelectorAll('.option-btn').forEach((b, i) => {
+    b.classList.toggle('selected', i === idx);
+  });
+  // update answered count
+  renderQuestion();
+}
+
+function nextQuestion() {
+  if (currentQ < 9) { currentQ++; renderQuestion(); }
+}
+function prevQuestion() {
+  if (currentQ > 0) { currentQ--; renderQuestion(); }
+}
+
+function submitQuiz() {
+  if (userAnswers.includes(null)) {
+    const unanswered = userAnswers.filter(a=>a===null).length;
+    if (!confirm(`You have ${unanswered} unanswered question(s). Submit anyway?`)) return;
+  }
+  submitted = true;
+  let score = 0;
+  userAnswers.forEach((ans, i) => { if (ans === quizData[currentQuiz][i].ans) score++; });
+  quizScores[currentQuiz] = score;
+  showResults(score);
+}
+
+function showResults(score) {
+  const pct = Math.round((score / 10) * 100);
+  const msgs = ["Keep studying! You can do better. 💪", "Good effort! Review the topics and try again. 📚", "Nice work! You're getting it. 🌟", "Great job! Almost there. 🎉", "Excellent! Outstanding performance! 🏆"];
+  const msgIdx = Math.min(Math.floor(score / 2.5), 4);
+  const emoji = score >= 8 ? "🏆" : score >= 6 ? "🎉" : score >= 4 ? "📚" : "💪";
+
+  const content = document.getElementById('quizContent');
+  document.getElementById('progressFill').style.width = '100%';
+  document.getElementById('progressLabel').textContent = 'Quiz Complete';
+
+  content.innerHTML = `
+    <div class="results-card">
+      <div class="results-icon">${emoji}</div>
+      <div class="results-title">Quiz ${currentQuiz + 1} Complete!</div>
+      <div class="results-subtitle">${quizTitles[currentQuiz]}</div>
+      <div class="results-score-ring" style="--pct: ${pct}%">
+        <div class="results-score-inner">
+          <div class="results-score-num">${score}</div>
+          <div class="results-score-of">out of 10</div>
+        </div>
+      </div>
+      <div class="results-pct">${pct}% Correct</div>
+      <div class="results-message">${msgs[msgIdx]}</div>
+      <div style="margin-bottom:28px">
+        <div style="font-size:0.8rem;color:#aaa;margin-bottom:12px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase">Review Answers</div>
+        <div style="display:flex;flex-direction:column;gap:8px;text-align:left">
+          ${quizData[currentQuiz].map((q, i) => {
+            const correct = quizData[currentQuiz][i].ans;
+            const user = userAnswers[i];
+            const isRight = user === correct;
+            return `<div style="background:${isRight ? 'rgba(30,122,110,0.07)' : 'rgba(179,64,64,0.07)'};border:1px solid ${isRight ? 'rgba(30,122,110,0.2)' : 'rgba(179,64,64,0.2)'};border-radius:6px;padding:10px 14px;font-size:0.82rem">
+              <span style="color:${isRight ? 'var(--teal)' : 'var(--red)'};font-weight:700">Q${i+1} ${isRight ? '✓' : '✗'}</span>
+              <span style="color:#666;margin-left:8px">${q.q.substring(0,60)}...</span>
+              ${!isRight ? `<div style="color:var(--teal);margin-top:4px;font-size:0.78rem">✓ Correct: ${q.opts[correct]}</div>` : ''}
+            </div>`;
+          }).join('')}
+        </div>
+      </div>
+      <div class="results-actions">
+        <button class="btn-outline" onclick="startQuiz(${currentQuiz})">Try Again</button>
+        <button class="btn-primary" onclick="backToQuizzes()">All Quizzes</button>
+        ${currentQuiz < 4 ? `<button class="btn-primary" style="background:var(--teal)" onclick="startQuiz(${currentQuiz+1})">Next Quiz →</button>` : ''}
+      </div>
+    </div>
+  `;
+}
+
+function backToQuizzes() {
+  showPage('quizzes');
+}
+
+// ─── INIT ───
+renderQuizHub();
+</script>
+</body>
+</html>
